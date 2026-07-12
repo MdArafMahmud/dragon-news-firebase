@@ -2,6 +2,10 @@ import { createBrowserRouter } from "react-router";
 import HomeLayout from "../layouts/HomeLayout";
 import CategoryNews from "../pages/CategoryNews";
 import Home from "../pages/Home";
+import Login from "../pages/Login";
+import Register from "../pages/Register";
+import AuthLayout from "../layouts/AuthLayout";
+
 
 const router = createBrowserRouter([
     {
@@ -23,7 +27,18 @@ const router = createBrowserRouter([
 
     {
         path: "/auth",
-        element: <h3>authentication layout</h3>,
+        element: <AuthLayout></AuthLayout>,
+        children:[
+            {
+                path:"/auth/login",
+                element:<Login></Login>
+            },
+
+            {
+                path:"/auth/register",
+                element:<Register></Register>
+            }
+        ]
     },
 
     {
